@@ -1,0 +1,78 @@
+/* 
+  SIMATS IoT Event Management Portal
+  Dark Mode Overrides
+*/
+
+html[data-theme='dark'] {
+  --bg-main: var(--neutral-900);
+  --bg-secondary: #182235;
+  --bg-card: var(--neutral-800);
+  --text-main: var(--neutral-100);
+  --text-muted: var(--neutral-400);
+  --border-color: var(--neutral-700);
+}
+
+html[data-theme='dark'] body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .iot-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+html[data-theme='dark'] .form-control {
+  background-color: var(--neutral-800);
+  border-color: var(--neutral-600);
+  color: var(--neutral-100);
+}
+
+html[data-theme='dark'] .form-control:focus {
+  border-color: var(--primary-400);
+  background-color: var(--neutral-800);
+  color: var(--neutral-100);
+}
+
+html[data-theme='dark'] .modal-content {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .modal-header,
+html[data-theme='dark'] .modal-footer {
+  border-color: var(--border-color);
+}
+
+html[data-theme='dark'] .dropdown-menu {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+html[data-theme='dark'] .dropdown-item {
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .dropdown-item:hover {
+  background-color: var(--neutral-700);
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .table {
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+html[data-theme='dark'] .table th,
+html[data-theme='dark'] .table td {
+  border-color: var(--border-color);
+}
+
+html[data-theme='dark'] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme='dark'] .bg-light {
+  background-color: var(--neutral-800) !important;
+}

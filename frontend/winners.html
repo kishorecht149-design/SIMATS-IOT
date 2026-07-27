@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall of Fame - SIMATS IoT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .hero-winners {
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 80px 0 40px;
+        }
+        .spotlight-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(249,115,22,0.15);
+            border: 2px solid #f97316;
+            background: var(--bg-card, #fff);
+        }
+        .winner-card {
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(30,58,138,0.08);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .winner-card:hover { transform: translateY(-5px); }
+        .badge-gold { background: #ffd700; color: #000; }
+        .badge-silver { background: #c0c0c0; color: #000; }
+        .badge-bronze { background: #cd7f32; color: #fff; }
+        .winner-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm bg-body">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">SIMATS IoT</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="winners.html">Winners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="certificates.html">Certificates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 56px; min-height: 80vh;">
+        <section class="hero-winners text-center">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-white-50">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page">Hall of Fame</li>
+                    </ol>
+                </nav>
+                <h1 class="fw-bold display-4" data-aos="fade-up"><i class="fas fa-trophy me-3"></i>Hall of Fame</h1>
+                <p class="lead" data-aos="fade-up" data-aos-delay="100">Celebrating the bright minds and their winning creations</p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="container py-4">
+            <div class="row justify-content-center g-3" data-aos="fade-up">
+                <div class="col-md-4">
+                    <select class="form-select form-select-lg shadow-sm" id="event-filter">
+                        <option value="">All Events</option>
+                        <option value="hackathon">IoT Hackathon 2025</option>
+                        <option value="expo">Tech Expo 2024</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select form-select-lg shadow-sm" id="year-filter">
+                        <option value="">All Years</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Container -->
+        <div id="winners-container" class="container pb-5">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 SIMATS IoT Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        const API_BASE = window.API_BASE || 'http://localhost:5000/api/v1';
+        AOS.init({ once: true });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('winners-container');
+            const eventFilter = document.getElementById('event-filter');
+            const yearFilter = document.getElementById('year-filter');
+
+            const fetchWinners = async () => {
+                // Mock fetching
+                return new Promise(resolve => {
+                    setTimeout(() => {
+                        resolve({
+                            featured: {
+                                teamName: "Innovators Squad",
+                                project: "Smart Agriculture Drone",
+                                college: "SIMATS Engineering",
+                                prize: "₹50,000",
+                                image: "https://picsum.photos/800/400?1",
+                                event: "IoT Hackathon 2025"
+                            },
+                            events: [
+                                {
+                                    id: 1,
+                                    name: "IoT Hackathon 2025",
+                                    winners: [
+                                        { pos: 2, badge: 'badge-silver', team: "Tech Wizards", proj: "Home Automation", col: "NIT Trichy", prize: "₹25,000", img: "https://picsum.photos/400/300?2" },
+                                        { pos: 3, badge: 'badge-bronze', team: "Byte Me", proj: "Water Monitor", col: "VIT", prize: "₹10,000", img: "https://picsum.photos/400/300?3" }
+                                    ]
+                                }
+                            ]
+                        });
+                    }, 500);
+                });
+            };
+
+            const renderData = (data) => {
+                let html = '';
+                
+                // Featured
+                if(data.featured) {
+                    html += `
+                        <div class="row mb-5" data-aos="fade-up">
+                            <div class="col-12">
+                                <div class="spotlight-card position-relative bg-body">
+                                    <div class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-warning text-dark px-3 py-2 fs-6 z-1"><i class="fas fa-crown me-2"></i>1st Place</div>
+                                    <div class="row g-0">
+                                        <div class="col-md-6">
+                                            <img src="${data.featured.image}" class="img-fluid h-100 object-fit-cover w-100" alt="1st Place">
+                                        </div>
+                                        <div class="col-md-6 d-flex align-items-center p-5">
+                                            <div>
+                                                <h6 class="text-primary fw-bold text-uppercase mb-2">${data.featured.event}</h6>
+                                                <h2 class="fw-bold mb-3">${data.featured.teamName}</h2>
+                                                <h4 class="text-muted mb-4">${data.featured.project}</h4>
+                                                <div class="d-flex align-items-center mb-3">
+                                                    <i class="fas fa-university text-primary fs-4 me-3"></i>
+                                                    <span class="fs-5">${data.featured.college}</span>
+                                                </div>
+                                                <div class="d-flex align-items-center">
+                                                    <i class="fas fa-award text-warning fs-4 me-3"></i>
+                                                    <span class="fs-4 fw-bold text-success">${data.featured.prize}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Accordion for other winners
+                if(data.events && data.events.length > 0) {
+                    html += `<div class="accordion shadow-sm rounded" id="winnersAccordion" data-aos="fade-up">`;
+                    data.events.forEach((evt, idx) => {
+                        let cards = evt.winners.map(w => `
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card winner-card bg-body border-0">
+                                    <img src="${w.img}" class="card-img-top winner-img" alt="${w.team}">
+                                    <div class="card-body">
+                                        <span class="badge ${w.badge} mb-2 px-3 py-1 fs-6">Position: ${w.pos}</span>
+                                        <h5 class="card-title fw-bold">${w.team}</h5>
+                                        <h6 class="card-subtitle mb-2 text-primary">${w.proj}</h6>
+                                        <p class="card-text text-muted mb-2"><i class="fas fa-university me-2"></i>${w.col}</p>
+                                        <p class="card-text fw-bold text-success"><i class="fas fa-gift me-2"></i>${w.prize}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+
+                        html += `
+                            <div class="accordion-item border-0 border-bottom">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button fw-bold fs-5 ${idx!==0?'collapsed':''}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse${idx}">
+                                        ${evt.name}
+                                    </button>
+                                </h2>
+                                <div id="collapse${idx}" class="accordion-collapse collapse ${idx===0?'show':''}" data-bs-parent="#winnersAccordion">
+                                    <div class="accordion-body bg-light">
+                                        <div class="row g-4">${cards}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+                
+                container.innerHTML = html;
+            };
+
+            const loadData = async () => {
+                container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>';
+                const data = await fetchWinners();
+                renderData(data);
+            };
+
+            eventFilter.addEventListener('change', loadData);
+            yearFilter.addEventListener('change', loadData);
+
+            loadData();
+        });
+    </script>
+</body>
+</html>

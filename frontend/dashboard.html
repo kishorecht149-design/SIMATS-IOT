@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SIMATS IoT Event Management Portal</title>
+    <meta name="description" content="Dashboard for students to view registrations, certificates, and announcements.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+        }
+        body { background-color: #f8fafc; color: #1e293b; }
+        [data-theme="dark"] body { background-color: #0f172a; color: #f1f5f9; }
+        
+        .dashboard-container { display: flex; min-height: 100vh; }
+        
+        .sidebar { width: var(--sidebar-width); background: white; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 1000; }
+        [data-theme="dark"] .sidebar { background: #1e293b; border-color: #334155; }
+        
+        .sidebar-brand { padding: 1.5rem; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e2e8f0; }
+        [data-theme="dark"] .sidebar-brand { border-color: #334155; }
+        
+        .sidebar-nav { padding: 1rem 0; flex: 1; overflow-y: auto; }
+        .nav-item { padding: 0 1rem; margin-bottom: 0.5rem; }
+        .nav-link { display: flex; align-items: center; padding: 0.75rem 1rem; border-radius: 8px; color: #64748b; font-family: 'Inter', sans-serif; font-weight: 500; text-decoration: none; transition: all 0.3s; }
+        .nav-link:hover { background: #f1f5f9; color: #2563eb; }
+        .nav-link.active { background: #eff6ff; color: #2563eb; }
+        [data-theme="dark"] .nav-link:hover { background: #334155; color: #60a5fa; }
+        [data-theme="dark"] .nav-link.active { background: #1e3a8a; color: #60a5fa; }
+        .nav-link i { width: 24px; font-size: 1.1rem; margin-right: 10px; text-align: center; }
+        
+        .sidebar-footer { padding: 1rem; border-top: 1px solid #e2e8f0; }
+        [data-theme="dark"] .sidebar-footer { border-color: #334155; }
+        
+        .main-content { flex: 1; margin-left: var(--sidebar-width); padding: 2rem; }
+        
+        @media (max-width: 991px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            .sidebar.show { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 1rem; padding-bottom: 80px; }
+            .mobile-nav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e2e8f0; z-index: 1000; padding: 0.5rem; justify-content: space-around; }
+            [data-theme="dark"] .mobile-nav { background: #1e293b; border-color: #334155; }
+            .mobile-nav-item { display: flex; flex-direction: column; align-items: center; color: #64748b; text-decoration: none; font-size: 0.75rem; padding: 0.5rem; }
+            .mobile-nav-item.active { color: #2563eb; }
+            .mobile-nav-item i { font-size: 1.25rem; margin-bottom: 4px; }
+        }
+        @media (min-width: 992px) {
+            .mobile-nav { display: none; }
+            .mobile-header { display: none; }
+        }
+        
+        .card-dash { background: white; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 24px rgba(30,58,138,0.03); padding: 1.5rem; margin-bottom: 1.5rem; }
+        [data-theme="dark"] .card-dash { background: #1e293b; border-color: #334155; box-shadow: none; }
+        
+        .stat-card { display: flex; align-items: center; }
+        .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-right: 1rem; }
+        
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+        
+        .badge-status { padding: 0.35em 0.65em; border-radius: 6px; font-weight: 500; font-size: 0.75rem; }
+        .badge-approved { background: #d1fae5; color: #065f46; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-rejected { background: #fee2e2; color: #991b1b; }
+        
+        .qr-thumb { width: 40px; height: 40px; border-radius: 4px; border: 1px solid #e2e8f0; cursor: pointer; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <h4 class="fw-bold m-0" style="color: #2563eb; font-family: 'Poppins', sans-serif;">SIMATS IoT</h4>
+        </div>
+        <div class="sidebar-nav">
+            <div class="nav-item"><a href="#" class="nav-link active" onclick="showTab('overview')"><i class="fa-solid fa-house"></i> Overview</a></div>
+            <div class="nav-item"><a href="#" class="nav-link" onclick="showTab('registrations')"><i class="fa-solid fa-clipboard-list"></i> My Registrations</a></div>
+            <div class="nav-item"><a href="#" class="nav-link" onclick="showTab('certificates')"><i class="fa-solid fa-certificate"></i> Certificates</a></div>
+            <div class="nav-item"><a href="#" class="nav-link" onclick="showTab('announcements')"><i class="fa-solid fa-bullhorn"></i> Announcements <span class="badge bg-danger rounded-pill ms-auto">2</span></a></div>
+            <div class="nav-item"><a href="#" class="nav-link" onclick="showTab('profile')"><i class="fa-regular fa-user"></i> Profile</a></div>
+        </div>
+        <div class="sidebar-footer">
+            <a href="#" class="btn btn-outline-danger w-100" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header d-flex justify-content-between align-items-center p-3 bg-white border-bottom position-fixed w-100 z-3" style="top:0;">
+        <h5 class="fw-bold m-0 text-primary">SIMATS IoT</h5>
+        <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-sm btn-light" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" style="margin-top: env(safe-area-inset-top);">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4 d-none d-lg-flex">
+            <h2 class="fw-bold font-poppins m-0" id="pageTitle">Overview</h2>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-light rounded-circle" id="themeToggleDesktop"><i class="fa-solid fa-moon"></i></button>
+                <div class="d-flex align-items-center gap-2">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=2563eb&color=fff" class="rounded-circle" width="40" height="40" alt="Avatar">
+                    <span class="fw-medium">John Doe</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-pane active">
+            <div class="card-dash bg-gradient" style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; border: none;">
+                <div class="d-flex align-items-center">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=fff&color=2563eb" class="avatar me-3" alt="Avatar">
+                    <div>
+                        <h3 class="fw-bold font-poppins mb-1">Welcome back, John! 👋</h3>
+                        <p class="mb-0 opacity-75">Ready for your next event? Check out what's new.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card-dash h-100 m-0">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-ticket"></i></div>
+                            <div>
+                                <h3 class="fw-bold m-0">3</h3>
+                                <p class="text-muted m-0 small">Total Registrations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-dash h-100 m-0">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success bg-opacity-10 text-success"><i class="fa-solid fa-award"></i></div>
+                            <div>
+                                <h3 class="fw-bold m-0">1</h3>
+                                <p class="text-muted m-0 small">Certificates Earned</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-dash h-100 m-0">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning bg-opacity-10 text-warning"><i class="fa-regular fa-calendar-check"></i></div>
+                            <div>
+                                <h3 class="fw-bold m-0">2</h3>
+                                <p class="text-muted m-0 small">Upcoming Events</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="fw-bold font-poppins mb-3">Recent Registrations</h5>
+            <div class="card-dash p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle m-0" id="recentRegTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Event</th>
+                                <th>Reg ID</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="overviewRegList">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Registrations Tab -->
+        <div id="registrations" class="tab-pane">
+            <div class="card-dash p-0 overflow-hidden">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="m-0 fw-bold">All Registrations</h5>
+                    <div class="input-group" style="width: 250px;">
+                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="text" class="form-control bg-light border-start-0" placeholder="Search...">
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle m-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Reg ID</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>QR Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fullRegList">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificates Tab -->
+        <div id="certificates" class="tab-pane">
+            <div class="row g-4" id="certList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Announcements Tab -->
+        <div id="announcements" class="tab-pane">
+            <div class="card-dash" id="announcementList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile" class="tab-pane">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-dash text-center">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=2563eb&color=fff&size=128" class="rounded-circle mb-3 border border-3 border-white shadow-sm" alt="Profile">
+                        <h4 class="fw-bold font-poppins">John Doe</h4>
+                        <p class="text-muted small">john.doe@example.com</p>
+                        <button class="btn btn-sm btn-outline-primary mt-2">Change Photo</button>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card-dash">
+                        <h5 class="fw-bold font-poppins mb-4">Personal Details</h5>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="John Doe">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone</label>
+                                    <input type="text" class="form-control" value="9876543210">
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">City</label>
+                                    <input type="text" class="form-control" value="Chennai">
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary mt-4">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="card-dash mt-4 border-danger">
+                        <h5 class="fw-bold font-poppins text-danger mb-3">Danger Zone</h5>
+                        <p class="text-muted small">Once you delete your account, there is no going back. Please be certain.</p>
+                        <button class="btn btn-outline-danger">Delete Account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <a href="#" class="mobile-nav-item active" onclick="showTab('overview')">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+        </a>
+        <a href="#" class="mobile-nav-item" onclick="showTab('registrations')">
+            <i class="fa-solid fa-clipboard-list"></i>
+            <span>Reg</span>
+        </a>
+        <a href="#" class="mobile-nav-item" onclick="showTab('certificates')">
+            <i class="fa-solid fa-certificate"></i>
+            <span>Certs</span>
+        </a>
+        <a href="#" class="mobile-nav-item" onclick="showTab('announcements')">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>News</span>
+        </a>
+        <a href="#" class="mobile-nav-item" onclick="showTab('profile')">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+</div>
+
+<!-- QR Code Modal -->
+<div class="modal fade" id="qrModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center pt-0 pb-4">
+                <h5 class="fw-bold font-poppins mb-1" id="qrEventName">Event Name</h5>
+                <p class="text-muted small mb-3" id="qrRegId">ID: XXXX</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=DemoQR" class="img-fluid rounded mb-3 border p-2" id="qrImage">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary"><i class="fa-solid fa-download me-2"></i>Download QR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const API_BASE = window.API_BASE || 'http://localhost:5000/api/v1';
+
+    // Mock Data
+    const mockRegistrations = [
+        { id: 'IOT-2025-001', eventName: 'IoT Hackathon 2025', date: '2025-01-15', status: 'Approved', qr: 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=IOT-2025-001' },
+        { id: 'IOT-2025-042', eventName: 'AI in Edge Devices', date: '2025-02-10', status: 'Pending', qr: 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=IOT-2025-042' },
+        { id: 'IOT-2024-899', eventName: 'Smart City Symposium', date: '2024-11-20', status: 'Approved', qr: 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=IOT-2024-899' }
+    ];
+
+    const mockCertificates = [
+        { id: 'CERT-1234', eventName: 'Smart City Symposium', type: 'Participation', date: 'Nov 25, 2024' }
+    ];
+
+    const mockAnnouncements = [
+        { title: 'Hackathon Venue Changed', date: '2 hours ago', content: 'The venue for IoT Hackathon has been changed to Main Auditorium.', unread: true },
+        { title: 'Welcome to SIMATS IoT', date: '1 day ago', content: 'Explore our upcoming events and register now.', unread: false }
+    ];
+
+    function renderRegistrations() {
+        const tbodyOverview = document.getElementById('overviewRegList');
+        const tbodyFull = document.getElementById('fullRegList');
+        
+        let htmlOverview = '';
+        let htmlFull = '';
+
+        mockRegistrations.forEach((reg, index) => {
+            const badgeClass = reg.status === 'Approved' ? 'badge-approved' : (reg.status === 'Pending' ? 'badge-pending' : 'badge-rejected');
+            
+            if (index < 2) {
+                htmlOverview += `
+                    <tr>
+                        <td><div class="fw-medium">${reg.eventName}</div></td>
+                        <td><span class="text-muted small">${reg.id}</span></td>
+                        <td><span class="badge-status ${badgeClass}">${reg.status}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-light" onclick="openQR('${reg.eventName}', '${reg.id}', '${reg.qr}')"><i class="fa-solid fa-qrcode"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }
+
+            htmlFull += `
+                <tr>
+                    <td><div class="fw-medium">${reg.eventName}</div></td>
+                    <td><span class="text-muted small">${reg.id}</span></td>
+                    <td>${reg.date}</td>
+                    <td><span class="badge-status ${badgeClass}">${reg.status}</span></td>
+                    <td><img src="${reg.qr}" class="qr-thumb" onclick="openQR('${reg.eventName}', '${reg.id}', '${reg.qr}')"></td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-light" data-bs-toggle="dropdown"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="openQR('${reg.eventName}', '${reg.id}', '${reg.qr}')">View QR</a></li>
+                                <li><a class="dropdown-item" href="#">Download Receipt</a></li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        });
+
+        tbodyOverview.innerHTML = htmlOverview;
+        tbodyFull.innerHTML = htmlFull;
+    }
+
+    function renderCertificates() {
+        const container = document.getElementById('certList');
+        let html = '';
+        if(mockCertificates.length === 0) {
+            html = `<div class="col-12"><div class="text-center p-5 text-muted">No certificates earned yet.</div></div>`;
+        } else {
+            mockCertificates.forEach(cert => {
+                html += `
+                <div class="col-md-4">
+                    <div class="card-dash h-100 text-center">
+                        <div class="bg-light rounded p-4 mb-3 d-flex align-items-center justify-content-center" style="height: 150px;">
+                            <i class="fa-solid fa-certificate text-warning" style="font-size: 4rem;"></i>
+                        </div>
+                        <h6 class="fw-bold">${cert.eventName}</h6>
+                        <p class="text-muted small mb-1">${cert.type} Certificate</p>
+                        <p class="text-muted small mb-3">Issued: ${cert.date}</p>
+                        <button class="btn btn-sm btn-outline-primary w-100"><i class="fa-solid fa-download me-2"></i>Download</button>
+                    </div>
+                </div>`;
+            });
+        }
+        container.innerHTML = html;
+    }
+
+    function renderAnnouncements() {
+        const container = document.getElementById('announcementList');
+        let html = '<h5 class="fw-bold font-poppins mb-4">Announcements</h5>';
+        mockAnnouncements.forEach(ann => {
+            html += `
+            <div class="d-flex align-items-start p-3 mb-3 border rounded ${ann.unread ? 'bg-primary bg-opacity-10 border-primary' : ''}">
+                <div class="me-3 mt-1">
+                    <i class="fa-solid fa-bell ${ann.unread ? 'text-primary' : 'text-muted'}"></i>
+                </div>
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <h6 class="fw-bold m-0">${ann.title}</h6>
+                        ${ann.unread ? '<span class="badge bg-danger" style="font-size: 0.6rem;">New</span>' : ''}
+                    </div>
+                    <p class="text-muted small mb-1">${ann.content}</p>
+                    <small class="text-muted" style="font-size: 0.7rem;">${ann.date}</small>
+                </div>
+            </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function showTab(tabId) {
+        // Desktop nav
+        document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+        const desktopLink = document.querySelector(`.sidebar .nav-link[onclick="showTab('${tabId}')"]`);
+        if(desktopLink) desktopLink.classList.add('active');
+
+        // Mobile nav
+        document.querySelectorAll('.mobile-nav-item').forEach(l => l.classList.remove('active'));
+        const mobileLink = document.querySelector(`.mobile-nav-item[onclick="showTab('${tabId}')"]`);
+        if(mobileLink) mobileLink.classList.add('active');
+
+        // Panes
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+
+        // Title update
+        const titles = {
+            'overview': 'Overview',
+            'registrations': 'My Registrations',
+            'certificates': 'Certificates',
+            'announcements': 'Announcements',
+            'profile': 'Profile Settings'
+        };
+        const pt = document.getElementById('pageTitle');
+        if(pt) pt.innerText = titles[tabId];
+        
+        window.scrollTo(0,0);
+    }
+
+    function openQR(eventName, regId, qrUrl) {
+        document.getElementById('qrEventName').innerText = eventName;
+        document.getElementById('qrRegId').innerText = 'ID: ' + regId;
+        document.getElementById('qrImage').src = qrUrl;
+        new bootstrap.Modal(document.getElementById('qrModal')).show();
+    }
+
+    function logout() {
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+
+    // Theme logic
+    const themeToggles = [document.getElementById('themeToggle'), document.getElementById('themeToggleDesktop')];
+    themeToggles.forEach(toggle => {
+        if(toggle) {
+            toggle.addEventListener('click', () => {
+                const html = document.documentElement;
+                const current = html.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', next);
+                themeToggles.forEach(t => {
+                    t.innerHTML = next === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+                });
+            });
+        }
+    });
+
+    // Check auth
+    if(!localStorage.getItem('token')) {
+        // window.location.href = 'login.html'; // uncomment in prod
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+        renderRegistrations();
+        renderCertificates();
+        renderAnnouncements();
+    });
+
+</script>
+</body>
+</html>

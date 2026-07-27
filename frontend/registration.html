@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - SIMATS IoT</title>
+    <meta name="description" content="Register for SIMATS IoT Events.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        body { background-color: #f8fafc; color: #1e293b; padding-top: 76px; }
+        [data-theme="dark"] body { background-color: #0f172a; color: #f1f5f9; }
+        
+        .navbar { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 4px 24px rgba(0,0,0,0.04); }
+        [data-theme="dark"] .navbar { background-color: rgba(15, 23, 42, 0.95); }
+        
+        .progress-container { position: sticky; top: 76px; background: white; z-index: 100; padding: 1.5rem 0; border-bottom: 1px solid #e2e8f0; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        [data-theme="dark"] .progress-container { background: #1e293b; border-color: #334155; }
+        
+        .step-wrapper { position: relative; display: flex; justify-content: space-between; max-width: 800px; margin: 0 auto; padding: 0 20px; }
+        
+        .step-wrapper::before {
+            content: ''; position: absolute; top: 15px; left: 40px; right: 40px; height: 3px; background: #e2e8f0; z-index: 1;
+        }
+        [data-theme="dark"] .step-wrapper::before { background: #334155; }
+        
+        .step-progress-line {
+            position: absolute; top: 15px; left: 40px; height: 3px; background: #2563eb; z-index: 2; width: 0%; transition: width 0.4s ease;
+        }
+        
+        .step-item { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; width: 60px; }
+        
+        .step-circle { width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; color: #64748b; display: flex; align-items: center; justify-content: center; font-weight: bold; font-family: 'Poppins'; transition: all 0.3s; border: 3px solid white; box-shadow: 0 0 0 2px #e2e8f0; }
+        [data-theme="dark"] .step-circle { background: #334155; border-color: #1e293b; box-shadow: 0 0 0 2px #334155; }
+        
+        .step-item.active .step-circle { background: #2563eb; color: white; box-shadow: 0 0 0 2px #2563eb; }
+        .step-item.completed .step-circle { background: #10b981; color: white; box-shadow: 0 0 0 2px #10b981; }
+        
+        .step-label { font-size: 0.7rem; font-weight: 500; margin-top: 8px; color: #64748b; text-align: center; font-family: 'Inter'; transition: all 0.3s; white-space: nowrap;}
+        .step-item.active .step-label { color: #2563eb; font-weight: 600; }
+        
+        .form-section { display: none; max-width: 700px; margin: 3rem auto; background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 4px 24px rgba(30,58,138,0.06); animation: slideUp 0.4s ease; }
+        .form-section.active { display: block; }
+        [data-theme="dark"] .form-section { background: #1e293b; box-shadow: none; border: 1px solid #334155; }
+        
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .form-label { font-weight: 500; font-family: 'Inter'; color: #334155; }
+        [data-theme="dark"] .form-label { color: #cbd5e1; }
+        .form-control, .form-select { border-color: #cbd5e1; border-radius: 8px; padding: 0.75rem 1rem; }
+        .form-control:focus, .form-select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        [data-theme="dark"] .form-control, [data-theme="dark"] .form-select { background: #0f172a; border-color: #475569; color: #f1f5f9; }
+        
+        .drag-drop-zone { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #f8fafc; }
+        .drag-drop-zone:hover, .drag-drop-zone.dragover { border-color: #2563eb; background: #eff6ff; }
+        [data-theme="dark"] .drag-drop-zone { border-color: #475569; background: #0f172a; }
+        [data-theme="dark"] .drag-drop-zone:hover { border-color: #3b82f6; background: #1e293b; }
+        
+        .btn-nav { padding: 0.75rem 2rem; font-weight: 600; border-radius: 8px; }
+        
+        .success-animation { width: 100px; height: 100px; margin: 0 auto; position: relative; }
+        .success-checkmark { width: 100px; height: 100px; border-radius: 50%; display: block; stroke-width: 2; stroke: #10b981; stroke-miterlimit: 10; box-shadow: inset 0px 0px 0px #10b981; animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both; }
+        .success-circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 2; stroke-miterlimit: 10; stroke: #10b981; fill: none; animation: stroke .6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+        .success-check { transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48; animation: stroke .3s cubic-bezier(0.65, 0, 0.45, 1) .8s forwards; }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 50px rgba(16, 185, 129, 0.1); } }
+        
+        .invalid-feedback { display: none; font-size: 0.8rem; margin-top: 4px; color: #ef4444; }
+        .is-invalid ~ .invalid-feedback { display: block; }
+        
+        .team-member-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; position: relative; }
+        [data-theme="dark"] .team-member-card { background: #0f172a; border-color: #334155; }
+        .btn-remove-member { position: absolute; top: 10px; right: 10px; color: #ef4444; background: none; border: none; padding: 5px; cursor: pointer; }
+        
+        /* Summary Card */
+        .summary-block { margin-bottom: 1.5rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1.5rem; }
+        [data-theme="dark"] .summary-block { border-color: #334155; }
+        .summary-block:last-child { border-bottom: none; }
+        .summary-label { font-size: 0.8rem; color: #64748b; margin-bottom: 2px; }
+        .summary-val { font-weight: 500; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar Placeholder (Shared) -->
+<nav class="navbar navbar-expand-lg fixed-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold font-poppins text-primary" href="index.html">
+            <i class="fa-solid fa-microchip me-2"></i>SIMATS IoT
+        </a>
+        <!-- Add other nav items here -->
+    </div>
+</nav>
+
+<!-- Progress Bar -->
+<div class="progress-container">
+    <div class="step-wrapper">
+        <div class="step-progress-line" id="progressLine"></div>
+        
+        <div class="step-item active" data-step="1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Personal</div>
+        </div>
+        <div class="step-item" data-step="2">
+            <div class="step-circle">2</div>
+            <div class="step-label">College</div>
+        </div>
+        <div class="step-item" data-step="3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Team</div>
+        </div>
+        <div class="step-item" data-step="4">
+            <div class="step-circle">4</div>
+            <div class="step-label">Project</div>
+        </div>
+        <div class="step-item" data-step="5">
+            <div class="step-circle">5</div>
+            <div class="step-label">Uploads</div>
+        </div>
+        <div class="step-item" data-step="6">
+            <div class="step-circle">6</div>
+            <div class="step-label">Confirm</div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    
+    <!-- Step 1: Personal -->
+    <div class="form-section active" id="step1">
+        <h3 class="fw-bold font-poppins mb-4">Personal Details</h3>
+        <div class="row g-3">
+            <div class="col-md-12">
+                <label class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="p_name" required>
+                <div class="invalid-feedback">Please enter your full name.</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email Address *</label>
+                <input type="email" class="form-control" id="p_email" required>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone Number *</label>
+                <div class="input-group">
+                    <span class="input-group-text">+91</span>
+                    <input type="tel" class="form-control" id="p_phone" pattern="[0-9]{10}" required>
+                </div>
+                <div class="invalid-feedback">Please enter a valid 10-digit number.</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Gender *</label>
+                <select class="form-select" id="p_gender" required>
+                    <option value="">Select...</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-control" id="p_dob">
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">City *</label>
+                <input type="text" class="form-control" id="p_city" required>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-primary btn-nav" onclick="nextStep(1)">Next <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </div>
+    </div>
+
+    <!-- Step 2: College -->
+    <div class="form-section" id="step2">
+        <h3 class="fw-bold font-poppins mb-4">College Details</h3>
+        <div class="row g-3">
+            <div class="col-md-12 position-relative">
+                <label class="form-label">College Name *</label>
+                <input type="text" class="form-control" id="c_name" required placeholder="Type to search...">
+                <!-- Autocomplete suggestions would go here -->
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Department *</label>
+                <select class="form-select" id="c_dept" required>
+                    <option value="">Select...</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Mech">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                    <option value="IT">IT</option>
+                    <option value="AIDS">AI & DS</option>
+                    <option value="CSBS">CSBS</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Year of Study *</label>
+                <select class="form-select" id="c_year" required>
+                    <option value="">Select...</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">College City *</label>
+                <input type="text" class="form-control" id="c_city" required>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary btn-nav" onclick="prevStep(2)"><i class="fa-solid fa-arrow-left me-2"></i> Back</button>
+            <button class="btn btn-primary btn-nav" onclick="nextStep(2)">Next <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </div>
+    </div>
+
+    <!-- Step 3: Team -->
+    <div class="form-section" id="step3">
+        <h3 class="fw-bold font-poppins mb-3">Participation Type</h3>
+        
+        <div class="mb-4">
+            <div class="btn-group w-100" role="group">
+                <input type="radio" class="btn-check" name="partType" id="typeSolo" value="solo" checked onchange="toggleTeamSection()">
+                <label class="btn btn-outline-primary" for="typeSolo">Individual Participation</label>
+
+                <input type="radio" class="btn-check" name="partType" id="typeTeam" value="team" onchange="toggleTeamSection()">
+                <label class="btn btn-outline-primary" for="typeTeam">Team Participation</label>
+            </div>
+        </div>
+
+        <div id="soloNotice" class="text-center p-4 bg-light rounded border mb-4">
+            <i class="fa-solid fa-user text-primary fs-2 mb-2"></i>
+            <h5>Participating Solo</h5>
+            <p class="text-muted small m-0">You are registering as an individual participant. Click Next to continue.</p>
+        </div>
+
+        <div id="teamSection" style="display:none;">
+            <div class="mb-4">
+                <label class="form-label">Team Name *</label>
+                <input type="text" class="form-control" id="t_name">
+            </div>
+            
+            <h6 class="fw-bold">Team Leader</h6>
+            <div class="team-member-card">
+                <p class="mb-1 fw-medium" id="leaderNamePreview">Name will appear here</p>
+                <p class="text-muted small m-0">Data taken from Step 1</p>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+                <h6 class="fw-bold m-0">Team Members</h6>
+                <span class="badge bg-secondary">Max: <span id="maxTeam">4</span></span>
+            </div>
+            
+            <div id="teamMembersList">
+                <!-- Members injected here -->
+            </div>
+            
+            <button class="btn btn-outline-primary w-100 border-dashed mt-2" onclick="addMember()" id="addMemberBtn">
+                <i class="fa-solid fa-plus me-2"></i>Add Team Member
+            </button>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary btn-nav" onclick="prevStep(3)"><i class="fa-solid fa-arrow-left me-2"></i> Back</button>
+            <button class="btn btn-primary btn-nav" onclick="nextStep(3)">Next <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </div>
+    </div>
+
+    <!-- Step 4: Project -->
+    <div class="form-section" id="step4">
+        <h3 class="fw-bold font-poppins mb-4">Project / Idea Details</h3>
+        <div class="row g-3">
+            <div class="col-md-12">
+                <label class="form-label">Project Title *</label>
+                <input type="text" class="form-control" id="pr_title" required>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Domain *</label>
+                <select class="form-select" id="pr_domain" required>
+                    <option value="">Select...</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Smart Agriculture">Smart Agriculture</option>
+                    <option value="Home Automation">Home Automation</option>
+                    <option value="Industrial IoT">Industrial IoT</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">Project Abstract *</label>
+                <textarea class="form-control" id="pr_abstract" rows="4" minlength="100" required placeholder="Describe your project idea in at least 100 characters..."></textarea>
+                <div class="d-flex justify-content-between mt-1">
+                    <small class="text-danger invalid-feedback m-0">Minimum 100 characters required.</small>
+                    <small class="text-muted ms-auto"><span id="charCount">0</span> chars</small>
+                </div>
+            </div>
+            
+            <h5 class="fw-bold font-poppins mt-4 mb-2">Requirements</h5>
+            <div class="col-md-6">
+                <label class="form-label">Power Requirement</label>
+                <select class="form-select" id="pr_power">
+                    <option value="No">No Power Needed</option>
+                    <option value="230V">Yes - Standard 230V</option>
+                    <option value="High">Yes - High Power/3 Phase</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Internet Requirement</label>
+                <select class="form-select" id="pr_internet">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes (Wi-Fi)</option>
+                </select>
+            </div>
+            
+            <h5 class="fw-bold font-poppins mt-4 mb-2">Logistics</h5>
+            <div class="col-md-6">
+                <label class="form-label">Accommodation Needed? (For outstation)</label>
+                <select class="form-select" id="pr_accom">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Food Preference</label>
+                <select class="form-select" id="pr_food">
+                    <option value="Veg">Vegetarian</option>
+                    <option value="NonVeg">Non-Vegetarian</option>
+                    <option value="None">Will arrange myself</option>
+                </select>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary btn-nav" onclick="prevStep(4)"><i class="fa-solid fa-arrow-left me-2"></i> Back</button>
+            <button class="btn btn-primary btn-nav" onclick="nextStep(4)">Next <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </div>
+    </div>
+
+    <!-- Step 5: Uploads -->
+    <div class="form-section" id="step5">
+        <h3 class="fw-bold font-poppins mb-4">Upload Documents</h3>
+        
+        <div class="mb-4">
+            <label class="form-label">College ID Card (Image/PDF, max 5MB) *</label>
+            <div class="drag-drop-zone" id="dropId">
+                <i class="fa-regular fa-id-card fs-1 text-primary mb-2"></i>
+                <h6>Drag & Drop your ID card here</h6>
+                <p class="text-muted small mb-3">or click to browse</p>
+                <button class="btn btn-sm btn-outline-primary">Browse Files</button>
+                <input type="file" id="fileId" hidden accept="image/*,.pdf">
+                <div id="fileIdName" class="mt-2 fw-medium text-success"></div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Passport Size Photo (Image only, max 2MB) *</label>
+            <div class="drag-drop-zone" id="dropPhoto">
+                <i class="fa-regular fa-image fs-1 text-primary mb-2"></i>
+                <h6>Drag & Drop your photo here</h6>
+                <p class="text-muted small mb-3">or click to browse</p>
+                <button class="btn btn-sm btn-outline-primary">Browse Files</button>
+                <input type="file" id="filePhoto" hidden accept="image/*">
+                <div id="filePhotoName" class="mt-2 fw-medium text-success"></div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Project Abstract (Optional, PDF max 5MB)</label>
+            <input class="form-control" type="file" id="fileAbstract" accept=".pdf">
+        </div>
+
+        <div class="form-check mt-4 p-4 bg-light rounded border">
+            <input class="form-check-input ms-0 me-2" type="checkbox" id="declaration" required>
+            <label class="form-check-label text-muted small" for="declaration">
+                I hereby declare that all information provided above is true and correct to the best of my knowledge. I agree to abide by the rules and regulations of the SIMATS IoT Event Management portal.
+            </label>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary btn-nav" onclick="prevStep(5)"><i class="fa-solid fa-arrow-left me-2"></i> Back</button>
+            <button class="btn btn-primary btn-nav" onclick="nextStep(5)">Review <i class="fa-solid fa-eye ms-2"></i></button>
+        </div>
+    </div>
+
+    <!-- Step 6: Confirm -->
+    <div class="form-section" id="step6">
+        <h3 class="fw-bold font-poppins mb-4">Review Application</h3>
+        
+        <div class="card bg-light border-0 mb-4">
+            <div class="card-body p-4">
+                
+                <div class="summary-block">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold text-primary m-0">Personal Details</h6>
+                        <button class="btn btn-sm btn-link text-decoration-none" onclick="goToStep(1)">Edit</button>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6"><div class="summary-label">Name</div><div class="summary-val" id="sum_name">-</div></div>
+                        <div class="col-sm-6"><div class="summary-label">Email</div><div class="summary-val" id="sum_email">-</div></div>
+                        <div class="col-sm-6"><div class="summary-label">Phone</div><div class="summary-val" id="sum_phone">-</div></div>
+                    </div>
+                </div>
+
+                <div class="summary-block">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold text-primary m-0">College Details</h6>
+                        <button class="btn btn-sm btn-link text-decoration-none" onclick="goToStep(2)">Edit</button>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6"><div class="summary-label">College</div><div class="summary-val" id="sum_college">-</div></div>
+                        <div class="col-sm-6"><div class="summary-label">Dept & Year</div><div class="summary-val" id="sum_dept">-</div></div>
+                    </div>
+                </div>
+                
+                <div class="summary-block">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold text-primary m-0">Participation</h6>
+                        <button class="btn btn-sm btn-link text-decoration-none" onclick="goToStep(3)">Edit</button>
+                    </div>
+                    <div class="summary-val" id="sum_team">-</div>
+                </div>
+
+                <div class="summary-block mb-0 border-0 pb-0">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold text-primary m-0">Project Details</h6>
+                        <button class="btn btn-sm btn-link text-decoration-none" onclick="goToStep(4)">Edit</button>
+                    </div>
+                    <div class="summary-label">Title</div>
+                    <div class="summary-val" id="sum_title">-</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary btn-nav" onclick="prevStep(6)"><i class="fa-solid fa-arrow-left me-2"></i> Back</button>
+            <button class="btn btn-success btn-nav px-5" id="btnSubmit" onclick="submitForm()">Submit Registration <i class="fa-solid fa-check-circle ms-2"></i></button>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="form-section text-center py-5" id="stepSuccess">
+        <div class="success-animation mb-4">
+            <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="success-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="success-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+        
+        <h2 class="fw-bold font-poppins text-success mb-2">Registration Successful!</h2>
+        <p class="text-muted mb-4">Your application has been received and is under review.</p>
+        
+        <div class="bg-light rounded p-4 d-inline-block border mb-4">
+            <p class="small text-muted text-uppercase fw-bold mb-1">Registration ID</p>
+            <h3 class="fw-bold text-primary font-monospace m-0" id="finalRegId">IOT-2025-XXXX</h3>
+        </div>
+        
+        <p>We've sent a confirmation email to <span class="fw-bold" id="finalEmail">youremail@example.com</span>.</p>
+        
+        <div class="mt-4 pt-4 border-top d-flex justify-content-center gap-3">
+            <a href="dashboard.html" class="btn btn-primary px-4">View Dashboard</a>
+            <button class="btn btn-outline-secondary px-4"><i class="fa-solid fa-download me-2"></i>Receipt</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let currentStep = 1;
+    const totalSteps = 6;
+    let teamMembers = [];
+    const maxTeam = 4;
+
+    function updateProgress() {
+        const percent = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        document.getElementById('progressLine').style.width = percent + '%';
+        
+        document.querySelectorAll('.step-item').forEach((item, index) => {
+            const stepNum = index + 1;
+            item.classList.remove('active', 'completed');
+            if (stepNum < currentStep) item.classList.add('completed');
+            else if (stepNum === currentStep) item.classList.add('active');
+        });
+    }
+
+    function showStep(step) {
+        document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        updateProgress();
+        window.scrollTo(0, 0);
+        
+        if (step === 6) populateSummary();
+    }
+
+    function nextStep(step) {
+        if (!validateStep(step)) return;
+        saveDraft();
+        currentStep = step + 1;
+        showStep(currentStep);
+    }
+
+    function prevStep(step) {
+        currentStep = step - 1;
+        showStep(currentStep);
+    }
+
+    function goToStep(step) {
+        currentStep = step;
+        showStep(step);
+    }
+
+    function validateStep(step) {
+        let valid = true;
+        const container = document.getElementById('step' + step);
+        const inputs = container.querySelectorAll('input[required], select[required], textarea[required]');
+        
+        inputs.forEach(input => {
+            if (!input.value.trim()) {
+                input.classList.add('is-invalid');
+                valid = false;
+            } else {
+                input.classList.remove('is-invalid');
+            }
+            if(input.id === 'p_phone' && !/^[0-9]{10}$/.test(input.value)) {
+                input.classList.add('is-invalid'); valid = false;
+            }
+            if(input.id === 'pr_abstract' && input.value.length < 100) {
+                input.classList.add('is-invalid'); valid = false;
+            }
+        });
+
+        if (step === 5 && !document.getElementById('declaration').checked) {
+            alert('Please accept the declaration');
+            return false;
+        }
+
+        return valid;
+    }
+
+    // Abstract char counter
+    document.getElementById('pr_abstract').addEventListener('input', function() {
+        document.getElementById('charCount').innerText = this.value.length;
+        if(this.value.length >= 100) this.classList.remove('is-invalid');
+    });
+    
+    // Live leader name preview
+    document.getElementById('p_name').addEventListener('input', function() {
+        document.getElementById('leaderNamePreview').innerText = this.value || 'Name will appear here';
+    });
+
+    function toggleTeamSection() {
+        const isTeam = document.getElementById('typeTeam').checked;
+        document.getElementById('teamSection').style.display = isTeam ? 'block' : 'none';
+        document.getElementById('soloNotice').style.display = isTeam ? 'none' : 'block';
+    }
+
+    function addMember() {
+        if(teamMembers.length >= maxTeam - 1) return;
+        
+        const id = Date.now();
+        teamMembers.push({ id, name: '', role: 'Member' });
+        renderMembers();
+    }
+
+    function removeMember(id) {
+        teamMembers = teamMembers.filter(m => m.id !== id);
+        renderMembers();
+    }
+
+    function renderMembers() {
+        const container = document.getElementById('teamMembersList');
+        let html = '';
+        teamMembers.forEach((m, idx) => {
+            html += `
+            <div class="team-member-card">
+                <button type="button" class="btn-remove-member" onclick="removeMember(${m.id})"><i class="fa-solid fa-xmark"></i></button>
+                <h6 class="mb-3">Member ${idx + 2}</h6>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control form-control-sm" placeholder="Full Name">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="email" class="form-control form-control-sm" placeholder="Email">
+                    </div>
+                </div>
+            </div>`;
+        });
+        container.innerHTML = html;
+        document.getElementById('addMemberBtn').style.display = teamMembers.length >= maxTeam - 1 ? 'none' : 'block';
+    }
+
+    function populateSummary() {
+        document.getElementById('sum_name').innerText = document.getElementById('p_name').value;
+        document.getElementById('sum_email').innerText = document.getElementById('p_email').value;
+        document.getElementById('sum_phone').innerText = document.getElementById('p_phone').value;
+        
+        document.getElementById('sum_college').innerText = document.getElementById('c_name').value;
+        document.getElementById('sum_dept').innerText = document.getElementById('c_dept').value + ' - Year ' + document.getElementById('c_year').value;
+        
+        const isTeam = document.getElementById('typeTeam').checked;
+        if (isTeam) {
+            document.getElementById('sum_team').innerText = 'Team: ' + document.getElementById('t_name').value + ' (' + (teamMembers.length + 1) + ' members)';
+        } else {
+            document.getElementById('sum_team').innerText = 'Individual Participation';
+        }
+
+        document.getElementById('sum_title').innerText = document.getElementById('pr_title').value;
+    }
+
+    function saveDraft() {
+        // Implementation of auto-save to localStorage
+    }
+
+    function submitForm() {
+        const btn = document.getElementById('btnSubmit');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Submitting...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            document.getElementById('step6').classList.remove('active');
+            document.querySelector('.progress-container').style.display = 'none';
+            document.getElementById('stepSuccess').classList.add('active');
+            
+            document.getElementById('finalEmail').innerText = document.getElementById('p_email').value;
+            document.getElementById('finalRegId').innerText = 'IOT-2025-' + Math.floor(1000 + Math.random() * 9000);
+            window.scrollTo(0, 0);
+        }, 2000);
+    }
+
+    // Drag and Drop Logic
+    function setupDnD(zoneId, inputId, nameId) {
+        const zone = document.getElementById(zoneId);
+        const input = document.getElementById(inputId);
+        const btn = zone.querySelector('button');
+
+        btn.addEventListener('click', () => input.click());
+        
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault(); zone.classList.add('dragover');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault(); zone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                input.files = e.dataTransfer.files;
+                document.getElementById(nameId).innerText = e.dataTransfer.files[0].name;
+            }
+        });
+        input.addEventListener('change', () => {
+            if (input.files.length) {
+                document.getElementById(nameId).innerText = input.files[0].name;
+            }
+        });
+    }
+
+    setupDnD('dropId', 'fileId', 'fileIdName');
+    setupDnD('dropPhoto', 'filePhoto', 'filePhotoName');
+
+</script>
+</body>
+</html>

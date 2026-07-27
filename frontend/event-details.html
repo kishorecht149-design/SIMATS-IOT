@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details | SIMATS Engineering IoT CoE</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .banner-overlay { background: linear-gradient(0deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.4) 100%); }
+        .event-banner { height: 400px; background-size: cover; background-position: center; position: relative; }
+        .sticky-sidebar { position: sticky; top: 100px; }
+        .skeleton { background: #e2e8f0; animation: pulse 1.5s infinite ease-in-out; }
+        [data-theme="dark"] .skeleton { background: #334155; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm bg-body">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fa-solid fa-microchip text-primary fs-3"></i>
+                <span class="fw-bold font-poppins">SIMATS IoT CoE</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 font-inter fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 76px;" id="mainContent">
+        <!-- Skeleton Loading -->
+        <div id="loadingView" class="container py-5">
+            <div class="skeleton w-100 mb-4 rounded" style="height:400px;"></div>
+            <div class="row">
+                <div class="col-lg-8"><div class="skeleton w-100 mb-3" style="height:30px;"></div><div class="skeleton w-75" style="height:20px;"></div></div>
+                <div class="col-lg-4"><div class="skeleton w-100 rounded" style="height:250px;"></div></div>
+            </div>
+        </div>
+
+        <div id="eventView" style="display:none;">
+            <!-- Banner -->
+            <section class="event-banner" id="bannerSection" style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1600')">
+                <div class="banner-overlay w-100 h-100 position-absolute top-0 start-0"></div>
+                <div class="container h-100 position-relative z-1 d-flex flex-column justify-content-end pb-5">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-3">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                            <li class="breadcrumb-item"><a href="events.html" class="text-white-50">Events</a></li>
+                            <li class="breadcrumb-item active text-white" id="bcTitle" aria-current="page">Loading...</li>
+                        </ol>
+                    </nav>
+                    <div class="d-flex gap-2 mb-3">
+                        <span class="badge bg-primary" id="catBadge">Category</span>
+                        <span class="badge bg-success" id="statusBadge">Status</span>
+                    </div>
+                    <h1 class="display-4 fw-bold text-white font-poppins mb-3" id="eventTitle">Event Title</h1>
+                </div>
+            </section>
+
+            <!-- Content -->
+            <section class="py-5">
+                <div class="container">
+                    <div class="row g-5">
+                        <div class="col-lg-8">
+                            <div class="bg-body p-4 rounded-4 shadow-sm border mb-5">
+                                <h4 class="fw-bold font-poppins mb-4">About The Event</h4>
+                                <div id="eventDesc" class="font-inter text-secondary line-height-lg">
+                                    Description goes here.
+                                </div>
+                            </div>
+                            <div class="bg-body p-4 rounded-4 shadow-sm border mb-5">
+                                <h4 class="fw-bold font-poppins mb-4">Prizes</h4>
+                                <div class="row g-3">
+                                    <div class="col-md-4"><div class="p-3 border rounded border-warning bg-warning bg-opacity-10 text-center"><i class="fa-solid fa-trophy text-warning fs-1 mb-2"></i><h5 class="fw-bold">1st Prize</h5><p class="mb-0">₹10,000</p></div></div>
+                                    <div class="col-md-4"><div class="p-3 border rounded border-secondary bg-secondary bg-opacity-10 text-center"><i class="fa-solid fa-medal text-secondary fs-1 mb-2"></i><h5 class="fw-bold">2nd Prize</h5><p class="mb-0">₹5,000</p></div></div>
+                                    <div class="col-md-4"><div class="p-3 border rounded border-danger bg-danger bg-opacity-10 text-center"><i class="fa-solid fa-medal text-danger fs-1 mb-2"></i><h5 class="fw-bold">3rd Prize</h5><p class="mb-0">₹2,500</p></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="sticky-sidebar">
+                                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                                    <div class="card-body p-4">
+                                        <h5 class="fw-bold font-poppins border-bottom pb-3 mb-3">Event Info</h5>
+                                        <ul class="list-unstyled d-flex flex-column gap-3 font-inter mb-4">
+                                            <li class="d-flex align-items-center gap-3"><i class="fa-regular fa-calendar text-primary fs-5 w-20px"></i> <span id="evDate">Aug 15, 2026</span></li>
+                                            <li class="d-flex align-items-center gap-3"><i class="fa-solid fa-location-dot text-primary fs-5 w-20px"></i> <span id="evVenue">IoT Lab, Block A</span></li>
+                                            <li class="d-flex align-items-center gap-3"><i class="fa-solid fa-users text-primary fs-5 w-20px"></i> <span id="evTeam">Team Size: 1-4</span></li>
+                                        </ul>
+                                        <button class="btn btn-primary w-100 py-3 rounded-pill fw-bold font-inter fs-5">Register Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container text-center text-white-50 font-inter small">
+            &copy; 2026 SIMATS Engineering IoT CoE. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get('slug');
+
+            setTimeout(() => {
+                document.getElementById('loadingView').style.display = 'none';
+                document.getElementById('eventView').style.display = 'block';
+                
+                document.getElementById('bcTitle').innerText = "IoT Innovators Hackathon";
+                document.getElementById('eventTitle').innerText = "IoT Innovators Hackathon";
+                document.getElementById('catBadge').innerText = "HACKATHON";
+                document.getElementById('statusBadge').innerText = "REGISTRATION OPEN";
+                document.getElementById('eventDesc').innerHTML = "<p>Join us for an exciting 48-hour hackathon where you'll build next-gen IoT solutions to solve real-world problems. Mentors will be available 24/7.</p>";
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

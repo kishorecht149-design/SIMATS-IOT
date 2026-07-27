@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SIMATS Engineering IoT Centre of Excellence — Official Event Management Portal. Register for the State Level IoT Expothon and explore upcoming intercollegiate events." />
+  <meta name="keywords" content="SIMATS, IoT, Expothon, Engineering, Tamil Nadu, Intercollegiate, Event, Exhibition" />
+  <meta property="og:title" content="SIMATS IoT Centre of Excellence — Event Portal" />
+  <meta property="og:description" content="Official event management portal for SIMATS Engineering IoT Centre of Excellence." />
+  <meta property="og:type" content="website" />
+  <title>SIMATS IoT CoE — Official Event Portal</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="iot-navbar navbar navbar-expand-lg fixed-top" id="mainNavbar" aria-label="Main Navigation">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <div class="brand-icon">
+          <i class="fa-solid fa-microchip"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SIMATS</span>
+          <span class="brand-sub">IoT Centre of Excellence</span>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="events.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Events</a>
+            <ul class="dropdown-menu iot-dropdown">
+              <li><a class="dropdown-item" href="events.html?filter=upcoming"><i class="fa-solid fa-calendar-plus me-2 text-primary"></i>Upcoming Events</a></li>
+              <li><a class="dropdown-item" href="events.html?filter=completed"><i class="fa-solid fa-calendar-check me-2 text-success"></i>Completed Events</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="registration.html"><i class="fa-solid fa-user-plus me-2 text-accent"></i>Register Now</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="winners.html">Winners</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="navbar-actions d-flex align-items-center gap-3">
+          <button class="btn-icon" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
+          <button class="btn-icon" id="searchToggle" aria-label="Search" title="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <div id="navAuthSection">
+            <a href="login.html" class="btn btn-outline-primary btn-sm nav-login-btn">Login</a>
+            <a href="registration.html" class="btn btn-primary btn-sm nav-register-btn ms-1">Register</a>
+          </div>
+          <div id="navUserSection" class="d-none">
+            <div class="dropdown">
+              <button class="btn-user-avatar" data-bs-toggle="dropdown" aria-expanded="false" id="userMenuBtn">
+                <img src="" alt="User Avatar" id="navUserAvatar" class="user-avatar-img" />
+                <span id="navUserName">Student</span>
+                <i class="fa-solid fa-chevron-down ms-1 text-xs"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end iot-dropdown">
+                <li><a class="dropdown-item" href="dashboard.html"><i class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                <li><a class="dropdown-item" href="dashboard.html#certificates"><i class="fa-solid fa-certificate me-2"></i>My Certificates</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-overlay-inner">
+      <button class="search-close" id="searchClose" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+      <div class="container">
+        <div class="search-form-wrap">
+          <h3 class="text-white mb-4 fw-600">What are you looking for?</h3>
+          <div class="input-group search-input-group">
+            <span class="input-group-text bg-transparent border-end-0"><i class="fa-solid fa-magnifying-glass text-white"></i></span>
+            <input type="text" class="form-control" id="globalSearchInput" placeholder="Search events, registrations, gallery..." aria-label="Search" autocomplete="off" />
+          </div>
+          <div id="searchResults" class="search-results mt-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas Menu -->
+  <div class="offcanvas offcanvas-end iot-offcanvas" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+    <div class="offcanvas-header">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-icon brand-icon-sm"><i class="fa-solid fa-microchip"></i></div>
+        <h5 class="offcanvas-title" id="mobileMenuLabel">SIMATS IoT CoE</h5>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column gap-1 mobile-nav">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fa-solid fa-house me-2"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="fa-solid fa-circle-info me-2"></i>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html"><i class="fa-solid fa-calendar-days me-2"></i>Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html"><i class="fa-solid fa-images me-2"></i>Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="winners.html"><i class="fa-solid fa-trophy me-2"></i>Winners</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="fa-solid fa-envelope me-2"></i>Contact</a></li>
+      </ul>
+      <div class="mt-4 d-flex flex-column gap-2">
+        <a href="login.html" class="btn btn-outline-primary w-100">Login</a>
+        <a href="registration.html" class="btn btn-primary w-100">Register Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= HERO SECTION ======= -->
+  <section class="hero-section" id="hero" aria-label="Hero Section">
+    <!-- Animated Background -->
+    <div class="hero-bg">
+      <div class="hero-gradient"></div>
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-grid-overlay"></div>
+    </div>
+
+    <!-- Floating IoT Elements -->
+    <div class="hero-floating-elements" aria-hidden="true">
+      <div class="float-el float-el-1"><i class="fa-solid fa-wifi"></i></div>
+      <div class="float-el float-el-2"><i class="fa-solid fa-microchip"></i></div>
+      <div class="float-el float-el-3"><i class="fa-solid fa-network-wired"></i></div>
+      <div class="float-el float-el-4"><i class="fa-solid fa-satellite-dish"></i></div>
+      <div class="float-el float-el-5"><i class="fa-solid fa-robot"></i></div>
+      <div class="float-el float-el-6"><i class="fa-brands fa-raspberry-pi"></i></div>
+    </div>
+
+    <div class="container-xl hero-content">
+      <div class="row align-items-center min-vh-100 py-5">
+        <div class="col-lg-7 hero-text-col">
+
+          <!-- Announcement Badge -->
+          <div class="hero-badge" id="heroBadge" data-aos="fade-down" data-aos-delay="100">
+            <span class="badge-pulse"></span>
+            <span id="heroBadgeText">🚀 Registrations Now Open</span>
+          </div>
+
+          <!-- College Name -->
+          <p class="hero-college" data-aos="fade-up" data-aos-delay="150" id="heroCollegeName">
+            SIMATS Engineering · IoT Centre of Excellence
+          </p>
+
+          <!-- Main Heading -->
+          <h1 class="hero-heading" data-aos="fade-up" data-aos-delay="200" id="heroHeading">
+            State Level<br />
+            <span class="hero-highlight">IoT Expothon</span><br />
+            <span class="hero-sub-highlight">2025</span>
+          </h1>
+
+          <!-- Subheading -->
+          <p class="hero-subheading" data-aos="fade-up" data-aos-delay="300" id="heroSubheading">
+            An Intercollegiate Project Exhibition for Engineering Colleges across Tamil Nadu. Showcase your innovation, compete with the best, and win exciting prizes.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="hero-ctas" data-aos="fade-up" data-aos-delay="400">
+            <a href="registration.html" class="btn-iot-primary btn-hero" id="heroRegisterBtn">
+              <i class="fa-solid fa-user-plus me-2"></i>
+              Register Now
+              <span class="btn-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <a href="events.html" class="btn-iot-outline btn-hero-outline" id="heroExploreBtn">
+              <i class="fa-solid fa-compass me-2"></i>
+              Explore Events
+            </a>
+          </div>
+
+          <!-- Hero Stats Mini -->
+          <div class="hero-mini-stats" data-aos="fade-up" data-aos-delay="500">
+            <div class="mini-stat">
+              <span class="mini-stat-num" id="heroStatColleges">50+</span>
+              <span class="mini-stat-label">Colleges</span>
+            </div>
+            <div class="mini-stat-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-stat-num" id="heroStatTeams">200+</span>
+              <span class="mini-stat-label">Teams</span>
+            </div>
+            <div class="mini-stat-divider"></div>
+            <div class="mini-stat">
+              <span class="mini-stat-num" id="heroStatPrize">₹50K+</span>
+              <span class="mini-stat-label">Prize Pool</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5 hero-right-col" data-aos="fade-left" data-aos-delay="300">
+          <!-- Countdown Card -->
+          <div class="countdown-card glass-card" id="countdownCard">
+            <div class="countdown-header">
+              <i class="fa-solid fa-hourglass-half text-accent me-2"></i>
+              <span id="countdownLabel">Event Starts In</span>
+            </div>
+            <div class="countdown-timer" id="countdown" aria-live="polite" aria-label="Event countdown">
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-days">00</span>
+                <span class="countdown-unit-label">Days</span>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-hours">00</span>
+                <span class="countdown-unit-label">Hours</span>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-mins">00</span>
+                <span class="countdown-unit-label">Mins</span>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-secs">00</span>
+                <span class="countdown-unit-label">Secs</span>
+              </div>
+            </div>
+            <div class="countdown-deadline" id="countdownDeadline">
+              <i class="fa-solid fa-calendar-xmark me-1"></i>
+              <span>Registration Deadline: </span>
+              <strong id="regDeadlineText">Loading...</strong>
+            </div>
+            <a href="registration.html" class="btn-iot-primary w-100 mt-3" id="countdownRegBtn">
+              Secure Your Spot <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ======= ANNOUNCEMENT MARQUEE ======= -->
+  <div class="announcement-bar" id="announcementBar" role="marquee" aria-label="Latest Announcements">
+    <div class="announcement-label">
+      <i class="fa-solid fa-bullhorn me-2"></i>Latest News
+    </div>
+    <div class="marquee-track">
+      <div class="marquee-content" id="marqueeContent">
+        <span class="marquee-item">Loading announcements...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= STATISTICS SECTION ======= -->
+  <section class="stats-section section-pad" id="statistics" aria-label="Statistics">
+    <div class="container-xl">
+      <div class="row g-4" id="statsGrid">
+        <!-- Skeleton -->
+        <div class="col-6 col-md-3">
+          <div class="stat-card skeleton-card"><div class="skeleton-line" style="height:60px;width:80%;margin:auto;"></div></div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card skeleton-card"><div class="skeleton-line" style="height:60px;width:80%;margin:auto;"></div></div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card skeleton-card"><div class="skeleton-line" style="height:60px;width:80%;margin:auto;"></div></div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card skeleton-card"><div class="skeleton-line" style="height:60px;width:80%;margin:auto;"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FEATURED EVENT SECTION ======= -->
+  <section class="featured-section section-pad bg-light-blue" id="featuredEvent" aria-label="Featured Event">
+    <div class="container-xl">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">⭐ Featured Event</span>
+        <h2 class="section-title" id="featuredSectionTitle">State Level IoT Expothon</h2>
+        <p class="section-desc" id="featuredSectionDesc">Our flagship intercollegiate project exhibition</p>
+      </div>
+      <div id="featuredEventContent">
+        <!-- Skeleton -->
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6"><div class="skeleton-card" style="height:380px;border-radius:16px;"></div></div>
+          <div class="col-lg-6">
+            <div class="skeleton-line mb-3" style="height:32px;width:70%;"></div>
+            <div class="skeleton-line mb-2" style="height:16px;"></div>
+            <div class="skeleton-line mb-2" style="height:16px;width:90%;"></div>
+            <div class="skeleton-line mb-4" style="height:16px;width:80%;"></div>
+            <div class="skeleton-line" style="height:48px;width:200px;border-radius:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= UPCOMING EVENTS SECTION ======= -->
+  <section class="events-section section-pad" id="upcomingEvents" aria-label="Upcoming Events">
+    <div class="container-xl">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">📅 Don't Miss Out</span>
+        <h2 class="section-title">Upcoming Events</h2>
+        <p class="section-desc">Explore our upcoming intercollegiate events and competitions</p>
+      </div>
+      <div class="row g-4" id="upcomingEventsGrid">
+        <!-- Skeleton cards -->
+        <div class="col-md-4"><div class="event-card skeleton-card" style="height:380px;"></div></div>
+        <div class="col-md-4"><div class="event-card skeleton-card" style="height:380px;"></div></div>
+        <div class="col-md-4"><div class="event-card skeleton-card" style="height:380px;"></div></div>
+      </div>
+      <div class="text-center mt-5" data-aos="fade-up">
+        <a href="events.html" class="btn-iot-outline btn-lg-custom">
+          View All Events <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT PREVIEW SECTION ======= -->
+  <section class="about-preview section-pad bg-light-blue" id="aboutPreview" aria-label="About IoT Centre">
+    <div class="container-xl">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="about-visual">
+            <div class="about-image-main" id="aboutImageMain">
+              <div class="skeleton-card" style="height:420px;border-radius:20px;"></div>
+            </div>
+            <div class="about-image-badge glass-card">
+              <div class="d-flex align-items-center gap-3">
+                <div class="badge-icon"><i class="fa-solid fa-award"></i></div>
+                <div>
+                  <div class="fw-700 text-primary" id="aboutBadgeYear">Est. 2018</div>
+                  <div class="text-sm text-muted">IoT Centre of Excellence</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <span class="section-tag">🏛️ About Us</span>
+          <h2 class="section-title mt-2" id="aboutHeading">Pioneering IoT Education &amp; Innovation</h2>
+          <p class="text-muted mb-4" id="aboutDescription">
+            Loading...
+          </p>
+          <div class="about-features" id="aboutFeatures">
+            <div class="about-feature">
+              <div class="feature-icon-wrap"><i class="fa-solid fa-flask"></i></div>
+              <div><h6 class="fw-600 mb-1">State-of-the-Art Labs</h6><p class="text-sm text-muted mb-0">Advanced IoT and embedded systems laboratories</p></div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-icon-wrap"><i class="fa-solid fa-users-gear"></i></div>
+              <div><h6 class="fw-600 mb-1">Expert Faculty</h6><p class="text-sm text-muted mb-0">Industry-experienced professors and researchers</p></div>
+            </div>
+            <div class="about-feature">
+              <div class="feature-icon-wrap"><i class="fa-solid fa-trophy"></i></div>
+              <div><h6 class="fw-600 mb-1">Award-Winning Events</h6><p class="text-sm text-muted mb-0">State and national level recognized competitions</p></div>
+            </div>
+          </div>
+          <a href="about.html" class="btn-iot-primary mt-4">
+            Learn More About Us <i class="fa-solid fa-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ANNOUNCEMENTS SECTION ======= -->
+  <section class="announcements-section section-pad" id="announcements" aria-label="Announcements">
+    <div class="container-xl">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">📢 Latest Updates</span>
+        <h2 class="section-title">Announcements</h2>
+      </div>
+      <div class="row g-4" id="announcementsGrid">
+        <div class="col-md-4"><div class="announcement-card skeleton-card" style="height:180px;"></div></div>
+        <div class="col-md-4"><div class="announcement-card skeleton-card" style="height:180px;"></div></div>
+        <div class="col-md-4"><div class="announcement-card skeleton-card" style="height:180px;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= GALLERY PREVIEW ======= -->
+  <section class="gallery-preview section-pad bg-light-blue" id="galleryPreview" aria-label="Gallery Preview">
+    <div class="container-xl">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">📸 Moments</span>
+        <h2 class="section-title">Event Gallery</h2>
+        <p class="section-desc">Capturing innovation, creativity, and excellence</p>
+      </div>
+      <!-- Swiper Gallery -->
+      <div class="swiper gallery-swiper" data-aos="fade-up" data-aos-delay="200">
+        <div class="swiper-wrapper" id="gallerySwiperWrapper">
+          <div class="swiper-slide"><div class="skeleton-card" style="height:280px;border-radius:16px;"></div></div>
+          <div class="swiper-slide"><div class="skeleton-card" style="height:280px;border-radius:16px;"></div></div>
+          <div class="swiper-slide"><div class="skeleton-card" style="height:280px;border-radius:16px;"></div></div>
+          <div class="swiper-slide"><div class="skeleton-card" style="height:280px;border-radius:16px;"></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="gallery.html" class="btn-iot-outline">View Full Gallery <i class="fa-solid fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SPONSORS SECTION ======= -->
+  <section class="sponsors-section section-pad" id="sponsors" aria-label="Sponsors and Partners">
+    <div class="container-xl">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">🤝 Supported By</span>
+        <h2 class="section-title">Our Sponsors &amp; Partners</h2>
+      </div>
+      <div class="sponsors-track-wrap" data-aos="fade-up" data-aos-delay="200">
+        <div class="sponsors-track" id="sponsorsTrack">
+          <div class="sponsor-logo skeleton-card" style="width:160px;height:80px;display:inline-block;margin:0 16px;border-radius:12px;"></div>
+          <div class="sponsor-logo skeleton-card" style="width:160px;height:80px;display:inline-block;margin:0 16px;border-radius:12px;"></div>
+          <div class="sponsor-logo skeleton-card" style="width:160px;height:80px;display:inline-block;margin:0 16px;border-radius:12px;"></div>
+          <div class="sponsor-logo skeleton-card" style="width:160px;height:80px;display:inline-block;margin:0 16px;border-radius:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TESTIMONIALS SECTION ======= -->
+  <section class="testimonials-section section-pad bg-light-blue" id="testimonials" aria-label="Testimonials">
+    <div class="container-xl">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">💬 What They Say</span>
+        <h2 class="section-title">Testimonials</h2>
+      </div>
+      <div class="swiper testimonials-swiper" data-aos="fade-up" data-aos-delay="200">
+        <div class="swiper-wrapper" id="testimonialsSwiperWrapper">
+          <div class="swiper-slide"><div class="testimonial-card skeleton-card" style="height:200px;"></div></div>
+          <div class="swiper-slide"><div class="testimonial-card skeleton-card" style="height:200px;"></div></div>
+          <div class="swiper-slide"><div class="testimonial-card skeleton-card" style="height:200px;"></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FACULTY/COORDINATOR MESSAGE ======= -->
+  <section class="message-section section-pad" id="messages" aria-label="Faculty Message">
+    <div class="container-xl">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">🎓 A Word From Our Leaders</span>
+        <h2 class="section-title">Faculty &amp; Coordinator Messages</h2>
+      </div>
+      <div class="row g-4" id="messagesGrid">
+        <div class="col-md-6"><div class="message-card skeleton-card" style="height:280px;"></div></div>
+        <div class="col-md-6"><div class="message-card skeleton-card" style="height:280px;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA SECTION ======= -->
+  <section class="cta-section section-pad" id="ctaSection" aria-label="Call to Action">
+    <div class="container-xl">
+      <div class="cta-card glass-card text-center" data-aos="zoom-in">
+        <div class="cta-icon-wrap" aria-hidden="true">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <h2 class="cta-heading" id="ctaHeading">Ready to Showcase Your Innovation?</h2>
+        <p class="cta-subtext" id="ctaSubtext">Join hundreds of engineering students from across Tamil Nadu. Register your team today and compete for exciting prizes.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="registration.html" class="btn-iot-primary btn-xl" id="ctaRegisterBtn">
+            <i class="fa-solid fa-user-plus me-2"></i>Register Now
+          </a>
+          <a href="contact.html" class="btn-iot-outline btn-xl" id="ctaContactBtn">
+            <i class="fa-solid fa-envelope me-2"></i>Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="iot-footer" id="footer" aria-label="Footer">
+    <div class="footer-top">
+      <div class="container-xl">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="footer-brand d-flex align-items-center gap-2 mb-3">
+              <div class="brand-icon brand-icon-white"><i class="fa-solid fa-microchip"></i></div>
+              <div>
+                <div class="footer-brand-name" id="footerBrandName">SIMATS Engineering</div>
+                <div class="footer-brand-sub">IoT Centre of Excellence</div>
+              </div>
+            </div>
+            <p class="footer-desc" id="footerDesc">Official event management portal for the SIMATS Engineering IoT Centre of Excellence. Fostering innovation, research, and engineering excellence.</p>
+            <div class="social-links" id="footerSocials">
+              <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" class="social-link" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-4">
+            <h6 class="footer-heading">Quick Links</h6>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="winners.html">Winners</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-4">
+            <h6 class="footer-heading">Events</h6>
+            <ul class="footer-links" id="footerEventLinks">
+              <li><a href="events.html?filter=upcoming">Upcoming Events</a></li>
+              <li><a href="events.html?filter=completed">Completed Events</a></li>
+              <li><a href="registration.html">Register Now</a></li>
+              <li><a href="dashboard.html">My Dashboard</a></li>
+              <li><a href="certificates.html">Certificates</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-4">
+            <h6 class="footer-heading">Contact Info</h6>
+            <ul class="footer-contact-list" id="footerContact">
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <span id="footerAddress">SIMATS Engineering College, Poonamallee High Road, Veppampattu, Chennai - 602 105</span>
+              </li>
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <a href="mailto:iot@simats.ac.in" id="footerEmail">iot@simats.ac.in</a>
+              </li>
+              <li>
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:+914441223344" id="footerPhone">+91 44 4122 3344</a>
+              </li>
+            </ul>
+            <div class="newsletter-form mt-4">
+              <h6 class="footer-heading">Stay Updated</h6>
+              <form id="newsletterForm" novalidate>
+                <div class="input-group newsletter-input-group">
+                  <input type="email" class="form-control" placeholder="Your email address" id="newsletterEmail" required aria-label="Newsletter email" />
+                  <button class="btn btn-accent" type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container-xl">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+          <p class="mb-0 footer-copy" id="footerCopy">&copy; 2025 SIMATS Engineering IoT Centre of Excellence. All rights reserved.</p>
+          <ul class="footer-bottom-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Announcement Popup Modal -->
+  <div class="modal fade" id="announcementModal" tabindex="-1" aria-labelledby="announcementModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content iot-modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-700" id="announcementModalTitle">Important Announcement</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="announcementModalBody">
+          <p>Loading...</p>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn-iot-outline btn-sm" data-bs-dismiss="modal">Close</button>
+          <a href="registration.html" class="btn-iot-primary btn-sm" id="announcementModalCta">Register Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

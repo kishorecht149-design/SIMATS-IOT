@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | SIMATS Engineering IoT CoE</title>
+    <meta name="description" content="Browse upcoming and completed IoT events, hackathons, and workshops at SIMATS Engineering.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .hero-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+        .filter-bar { position: sticky; top: 76px; z-index: 1020; background: var(--bs-body-bg); border-bottom: 1px solid var(--bs-border-color); }
+        .event-card { transition: transform 0.3s ease, box-shadow 0.3s ease; border-radius: 12px; overflow: hidden; border: 1px solid var(--bs-border-color); }
+        .event-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .event-card .img-container { height: 200px; overflow: hidden; position: relative; }
+        .event-card .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .event-card:hover .img-container img { transform: scale(1.05); }
+        .event-badge { position: absolute; top: 12px; right: 12px; z-index: 2; backdrop-filter: blur(4px); }
+        .skeleton { background: #e2e8f0; animation: pulse 1.5s infinite ease-in-out; }
+        [data-theme="dark"] .skeleton { background: #334155; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm bg-body">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fa-solid fa-microchip text-primary fs-3"></i>
+                <span class="fw-bold font-poppins">SIMATS IoT CoE</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 font-inter fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="events.html">Events</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link nav-link theme-toggle p-0" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon fs-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 76px;">
+        <!-- Page Hero -->
+        <section class="hero-gradient text-white py-5 position-relative overflow-hidden">
+            <div class="container position-relative z-1">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page">Events</li>
+                    </ol>
+                </nav>
+                <h1 class="display-5 fw-bold font-poppins mb-3" data-aos="fade-up">Discover Events</h1>
+            </div>
+        </section>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar py-3 shadow-sm">
+            <div class="container">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-3 col-md-6">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search events...">
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <select class="form-select" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <select class="form-select" id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="expothon">Expothon</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="hackathon">Hackathon</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <select class="form-select" id="sortFilter">
+                            <option value="latest">Latest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Grid -->
+        <div class="container py-5">
+            <div class="row g-4" id="eventsGrid">
+                <!-- Skeletons -->
+                <div class="col-lg-4 col-md-6"><div class="card event-card border-0 h-100 skeleton"><div class="card-body" style="height:350px;"></div></div></div>
+                <div class="col-lg-4 col-md-6"><div class="card event-card border-0 h-100 skeleton"><div class="card-body" style="height:350px;"></div></div></div>
+                <div class="col-lg-4 col-md-6"><div class="card event-card border-0 h-100 skeleton"><div class="card-body" style="height:350px;"></div></div></div>
+            </div>
+            
+            <!-- Empty State (Hidden) -->
+            <div id="emptyState" class="text-center py-5" style="display:none;">
+                <i class="fa-solid fa-calendar-xmark text-muted mb-3" style="font-size:4rem;"></i>
+                <h4 class="font-poppins">No events found</h4>
+                <p class="text-muted font-inter">Try adjusting your filters.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="text-center text-white-50 font-inter small">
+                &copy; 2026 SIMATS Engineering IoT CoE. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init();
+            const API_BASE = window.API_BASE || 'http://localhost:5000/api/v1';
+
+            let timeoutId;
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const categoryFilter = document.getElementById('categoryFilter');
+
+            const fetchEvents = () => {
+                document.getElementById('eventsGrid').innerHTML = '<div class="col-12 text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>';
+                document.getElementById('emptyState').style.display = 'none';
+                
+                // Simulate fetch
+                setTimeout(() => {
+                    const mockEvents = [
+                        { slug: "iot-hackathon-2026", title: "IoT Innovators Hackathon", status: "upcoming", category: "hackathon", date: "Aug 15, 2026", venue: "IoT Lab, Block A", img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800", desc: "A 48-hour hackathon to build next-gen IoT solutions." }
+                    ];
+                    renderEvents(mockEvents);
+                }, 800);
+            };
+
+            const renderEvents = (events) => {
+                const grid = document.getElementById('eventsGrid');
+                grid.innerHTML = '';
+                if(events.length === 0) {
+                    document.getElementById('emptyState').style.display = 'block';
+                    return;
+                }
+                events.forEach(ev => {
+                    const statusColor = ev.status === 'upcoming' ? 'success' : 'secondary';
+                    grid.innerHTML += `
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                            <div class="card event-card h-100 bg-body">
+                                <div class="img-container">
+                                    <span class="badge bg-${statusColor} event-badge text-uppercase">${ev.status}</span>
+                                    <img src="${ev.img}" alt="${ev.title}" loading="lazy">
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <span class="text-primary fw-medium small mb-1">${ev.category.toUpperCase()}</span>
+                                    <h5 class="card-title fw-bold font-poppins mb-3">${ev.title}</h5>
+                                    <p class="card-text text-muted font-inter small mb-4 flex-grow-1">${ev.desc}</p>
+                                    <div class="d-flex align-items-center gap-2 text-muted small font-inter mb-3">
+                                        <i class="fa-regular fa-calendar"></i> ${ev.date}
+                                        <span class="mx-1">|</span>
+                                        <i class="fa-solid fa-location-dot"></i> ${ev.venue}
+                                    </div>
+                                    <a href="event-details.html?slug=${ev.slug}" class="btn btn-outline-primary w-100 fw-medium">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            };
+
+            [searchInput, statusFilter, categoryFilter].forEach(el => {
+                el.addEventListener('change', fetchEvents);
+            });
+            searchInput.addEventListener('input', () => {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(fetchEvents, 400);
+            });
+
+            fetchEvents();
+        });
+    </script>
+</body>
+</html>

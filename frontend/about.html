@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | SIMATS Engineering IoT CoE</title>
+    <meta name="description" content="Discover the SIMATS Engineering IoT Centre of Excellence. Learn about our vision, mission, labs, coordinators, and achievements.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .hero-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+        .vision-icon { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+        .mission-icon { background: linear-gradient(135deg, #ea580c 0%, #f97316 100%); }
+        .skeleton { background: #e2e8f0; border-radius: 4px; animation: pulse 1.5s infinite ease-in-out; }
+        .skeleton-text { height: 16px; margin-bottom: 8px; }
+        .skeleton-title { height: 32px; margin-bottom: 16px; }
+        .skeleton-card { height: 300px; border-radius: 12px; }
+        .skeleton-circle { width: 120px; height: 120px; border-radius: 50%; }
+        [data-theme="dark"] .skeleton { background: #334155; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm bg-body">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="fa-solid fa-microchip text-primary fs-3"></i>
+                <span class="fw-bold font-poppins">SIMATS IoT CoE</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 font-inter fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link nav-link theme-toggle p-0" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon fs-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 76px;">
+        <!-- Page Hero -->
+        <section class="hero-gradient text-white py-5 position-relative overflow-hidden" id="about-hero">
+            <div class="container position-relative z-1" data-aos="fade-up">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active text-white" aria-current="page">About Us</li>
+                    </ol>
+                </nav>
+                <h1 class="display-5 fw-bold font-poppins mb-3">About SIMATS Engineering IoT CoE</h1>
+            </div>
+            <div id="particles-js" class="position-absolute top-0 start-0 w-100 h-100 opacity-50"></div>
+        </section>
+
+        <div id="loading-skeleton" class="container py-5">
+            <div class="row mb-5"><div class="col-6"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div><div class="col-6"><div class="skeleton skeleton-card"></div></div></div>
+            <div class="row"><div class="col-12"><div class="skeleton skeleton-card"></div></div></div>
+        </div>
+
+        <div id="dynamic-content" style="display: none;">
+            <!-- Rendered via JS -->
+        </div>
+    </main>
+
+    <footer class="footer bg-dark text-white pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold font-poppins mb-3 d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-microchip text-primary"></i> SIMATS IoT CoE
+                    </h5>
+                    <p class="text-white-50 font-inter">Empowering the next generation of engineers with cutting-edge Internet of Things technologies.</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center text-white-50 font-inter small">
+                &copy; 2026 SIMATS Engineering IoT CoE. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script>
+        const API_BASE = window.API_BASE || 'http://localhost:5000/api/v1';
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ once: true, offset: 50 });
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const html = document.documentElement;
+                    const isDark = html.getAttribute('data-theme') === 'dark';
+                    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+                    themeToggle.innerHTML = isDark ? '<i class="fa-solid fa-moon fs-5"></i>' : '<i class="fa-solid fa-sun fs-5"></i>';
+                });
+            }
+
+            fetchAboutData();
+        });
+
+        async function fetchAboutData() {
+            try {
+                // Simulated fetch
+                setTimeout(() => {
+                    const mockData = {
+                        simats: {
+                            heading: "About SIMATS Engineering",
+                            subheading: "Excellence in Education",
+                            body: "SIMATS Engineering is a premier institution dedicated to excellence in education and research. We foster innovation and creativity.",
+                            img: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800"
+                        },
+                        coe: {
+                            heading: "IoT Centre of Excellence",
+                            est: "2020",
+                            body: "The IoT CoE serves as a hub for students and researchers to build real-world connected solutions, featuring state-of-the-art labs and equipment.",
+                            img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800"
+                        },
+                        vision: "To be a globally recognized center of excellence in Internet of Things, driving research, innovation, and industry-ready talent.",
+                        mission: "To provide state-of-the-art infrastructure and foster collaboration between academia and industry in the field of IoT.",
+                        objectives: [
+                            { icon: "fa-bullseye", title: "Target Focus", desc: "Sharpening skills" },
+                            { icon: "fa-flask", title: "Research", desc: "Advanced R&D" },
+                            { icon: "fa-trophy", title: "Excellence", desc: "Award-winning projects" },
+                            { icon: "fa-network-wired", title: "Connectivity", desc: "Seamless networks" },
+                            { icon: "fa-graduation-cap", title: "Education", desc: "Lifelong learning" },
+                            { icon: "fa-handshake", title: "Collaboration", desc: "Industry ties" }
+                        ],
+                        labs: [
+                            { name: "Embedded Systems Lab", desc: "Microcontrollers & sensors", img: "https://images.unsplash.com/photo-1517077304055-6e89abf0ceea?w=800", tags: ["Raspberry Pi", "Arduino"] }
+                        ],
+                        faculty: [
+                            { name: "Dr. John Doe", role: "Head of CoE", spec: "IoT & AI", email: "john@simats.edu", img: "https://randomuser.me/api/portraits/men/32.jpg" }
+                        ],
+                        students: [
+                            { name: "Jane Smith", role: "Lead Student Coordinator", spec: "Edge Computing", email: "jane@simats.edu", img: "https://randomuser.me/api/portraits/women/44.jpg" }
+                        ],
+                        achievements: [
+                            { year: "2023", title: "Best Lab Award", desc: "Awarded by AICTE", icon: "fa-award" }
+                        ],
+                        research: [
+                            { icon: "fa-satellite-dish", title: "Smart Agriculture", desc: "IoT solutions for farming" }
+                        ],
+                        stats: { papers: 120, patents: 15, projects: 450 }
+                    };
+                    renderAbout(mockData);
+                }, 1000);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function renderAbout(data) {
+            document.getElementById('loading-skeleton').style.display = 'none';
+            const container = document.getElementById('dynamic-content');
+            container.style.display = 'block';
+
+            let html = `
+                <!-- About SIMATS & CoE -->
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row align-items-center g-5 mb-5" data-aos="fade-up">
+                            <div class="col-lg-6">
+                                <h6 class="text-primary fw-bold font-inter text-uppercase">${data.simats.subheading}</h6>
+                                <h2 class="fw-bold font-poppins mb-3">${data.simats.heading}</h2>
+                                <p class="text-secondary font-inter mb-4">${data.simats.body}</p>
+                            </div>
+                            <div class="col-lg-6"><img src="${data.simats.img}" alt="SIMATS" class="img-fluid rounded-4 shadow-lg"></div>
+                        </div>
+                        <div class="row align-items-center g-5 flex-row-reverse" data-aos="fade-up">
+                            <div class="col-lg-6">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <h6 class="text-primary fw-bold font-inter text-uppercase m-0">About CoE</h6>
+                                    <span class="badge bg-primary rounded-pill">Est. ${data.coe.est}</span>
+                                </div>
+                                <h2 class="fw-bold font-poppins mb-3">${data.coe.heading}</h2>
+                                <p class="text-secondary font-inter mb-4">${data.coe.body}</p>
+                            </div>
+                            <div class="col-lg-6"><img src="${data.coe.img}" alt="IoT Lab" class="img-fluid rounded-4 shadow-lg"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Vision & Mission -->
+                <section class="py-5 bg-body-tertiary">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                                <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+                                    <div class="card-body">
+                                        <div class="vision-icon text-white rounded-circle d-flex align-items-center justify-content-center mb-4 shadow" style="width:60px;height:60px;"><i class="fa-solid fa-eye fs-4"></i></div>
+                                        <h3 class="fw-bold font-poppins mb-3">Our Vision</h3>
+                                        <p class="text-secondary font-inter m-0">${data.vision}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                                <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+                                    <div class="card-body">
+                                        <div class="mission-icon text-white rounded-circle d-flex align-items-center justify-content-center mb-4 shadow" style="width:60px;height:60px;"><i class="fa-solid fa-rocket fs-4"></i></div>
+                                        <h3 class="fw-bold font-poppins mb-3">Our Mission</h3>
+                                        <p class="text-secondary font-inter m-0">${data.mission}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Innovation Stats -->
+                <section class="py-5 hero-gradient text-white">
+                    <div class="container text-center">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <h2 class="display-4 fw-bold stat-counter font-poppins">${data.stats.papers}</h2>
+                                <p class="fs-5 font-inter">Papers Published</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h2 class="display-4 fw-bold stat-counter font-poppins">${data.stats.patents}</h2>
+                                <p class="fs-5 font-inter">Patents Filed</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h2 class="display-4 fw-bold stat-counter font-poppins">${data.stats.projects}</h2>
+                                <p class="fs-5 font-inter">Projects Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+            container.innerHTML = html;
+
+            gsap.from(".stat-counter", {
+                textContent: 0,
+                duration: 2,
+                ease: "power1.out",
+                snap: { textContent: 1 },
+                stagger: 0.2,
+                scrollTrigger: ".stat-counter"
+            });
+        }
+    </script>
+</body>
+</html>
